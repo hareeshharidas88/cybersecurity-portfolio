@@ -1,6 +1,6 @@
 # Hareesh Haridas — Cybersecurity Portfolio
 
-A dependency-free static portfolio with an animated synthetic threat map, a browser-only portfolio terminal, four cybersecurity projects, professional experience, research and contact details.
+A dependency-free static portfolio with an animated synthetic threat map, a browser-only portfolio terminal, three cybersecurity projects, professional experience, research and contact details.
 
 ## Run locally (Windows, macOS or Linux)
 
