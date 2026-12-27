@@ -1,0 +1,26 @@
+title: "AI coding agent spawning a shell"
+id: "82a7212e-069b-5a9e-a80d-816ef89c6e99"
+status: "experimental"
+description: "A hunt seed for AI agent-to-shell relationships, not a maliciousness verdict."
+author: "Hareesh Haridas — SigmaForge portfolio"
+logsource:
+  product: "windows"
+  category: "process_creation"
+detection:
+  selection:
+    ParentImage|endswith:
+      - "\\claude.exe"
+      - "\\cursor.exe"
+      - "\\codex.exe"
+      - "\\windsurf.exe"
+    Image|endswith:
+      - "\\cmd.exe"
+      - "\\powershell.exe"
+      - "\\pwsh.exe"
+  condition: "selection"
+falsepositives:
+  - "Normal agent-assisted development and build activity"
+level: "low"
+tags:
+  - "attack.execution"
+  - "attack.t1059"

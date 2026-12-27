@@ -1,0 +1,18 @@
+title: "Linux SSH authentication failure"
+id: "25557d7c-1761-5af1-890a-336af69c9002"
+status: "experimental"
+description: "Detects a failed SSH password authentication record; correlation is required to identify brute force."
+author: "Hareesh Haridas — SigmaForge portfolio"
+logsource:
+  product: "linux"
+  service: "sshd"
+detection:
+  selection:
+    message|contains: "Failed password for"
+  condition: "selection"
+falsepositives:
+  - "User password errors and monitoring probes"
+level: "low"
+tags:
+  - "attack.credential_access"
+  - "attack.t1110"

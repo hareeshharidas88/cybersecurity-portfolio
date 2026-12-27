@@ -6,6 +6,8 @@
   "description": "Static cybersecurity portfolio with a simulated threat map and interactive terminal.",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "build": "node scripts/check.mjs"
+    "build": "node scripts/check.mjs",
+    "sigmaforge:build": "node scripts/build-sigmaforge.mjs",
+    "sigmaforge:test": "node scripts/test-sigmaforge.mjs && node scripts/build-sigmaforge.mjs --check && node scripts/test-sigmaforge-ui.mjs"
   }
 }

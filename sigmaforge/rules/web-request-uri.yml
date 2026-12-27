@@ -1,0 +1,22 @@
+title: "OIDC request_uri anomaly"
+id: "3af1c5a7-e560-5c83-8da9-93b39a64f6bc"
+status: "experimental"
+description: "Hunt seed for authorization requests referencing local or metadata services; mapping is context dependent."
+author: "Hareesh Haridas — SigmaForge portfolio"
+logsource:
+  product: "webserver"
+  service: "access"
+detection:
+  selection:
+    path|contains: "/protocol/openid-connect/auth"
+    request_uri|contains:
+      - "127.0.0.1"
+      - "localhost"
+      - "169.254.169.254"
+  condition: "selection"
+falsepositives:
+  - "Approved local development or integration checks"
+level: "medium"
+tags:
+  - "attack.initial_access"
+  - "attack.t1190"

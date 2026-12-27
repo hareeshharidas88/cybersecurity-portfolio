@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080c10">
+<title>SigmaForge — Detection Engineering | Hareesh Haridas</title>
+<meta name="description" content="A browser-based Detection as Code workbench by Hareesh Haridas. Explore, edit, test and convert Sigma detections.">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<a href="#" data-view="overview" class="brand"><span class="logo" aria-hidden="true">Σ<span>_</span></span><span>SIGMA<span class="green">FORGE</span><small>DETECTION AS CODE</small></span></a>
+<div class="header-right"><span class="release"><i></i> v0.1 · LAB RELEASE</span><a class="btn ghost" href="../index.html">← Portfolio</a></div>
+</header>
+<main class="shell" id="main">
+<aside class="sidebar">
+<div class="side-title">WORKSPACE</div>
+<nav aria-label="SigmaForge workspace">
+<button class="nav active" data-view="overview"><span>◈</span> Overview</button>
+<button class="nav" data-view="library"><span>▤</span> Detection library <b id="navCount"></b></button>
+<button class="nav" data-view="studio"><span>{ }</span> Rule studio</button>
+<button class="nav" data-view="testing"><span>✓</span> Testing lab</button>
+<button class="nav" data-view="coverage"><span>▦</span> ATT&amp;CK coverage</button>
+<button class="nav" data-view="intelligence"><span>⌕</span> Intelligence to rule</button>
+<button class="nav" data-view="pipeline"><span>↯</span> CI/CD pipeline</button>
+</nav>
+<div class="side-footer"><div class="side-line"></div><span class="green">●</span> LOCAL WORKBENCH<p>No API keys. No telemetry upload. Synthetic data only.</p></div>
+</aside>
+<section class="work" id="view" tabindex="-1"></section>
+</main>
+<div role="status" aria-live="polite" class="toast" id="toast"></div>
+<footer class="footer"><span>SIGMAFORGE / HAREESH HARIDAS</span><span>Personal lab project · not production validated</span></footer>
+</body></html>

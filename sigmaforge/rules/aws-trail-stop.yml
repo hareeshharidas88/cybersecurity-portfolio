@@ -1,0 +1,21 @@
+title: "AWS CloudTrail logging change"
+id: "1f02e083-0ece-5628-a727-dc93c122bff9"
+status: "experimental"
+description: "Detects calls to stop or delete CloudTrail trails; success requires error-field review."
+author: "Hareesh Haridas — SigmaForge portfolio"
+logsource:
+  product: "aws"
+  service: "cloudtrail"
+detection:
+  selection:
+    eventSource: "cloudtrail.amazonaws.com"
+    eventName:
+      - "StopLogging"
+      - "DeleteTrail"
+  condition: "selection"
+falsepositives:
+  - "Authorized infrastructure change"
+level: "high"
+tags:
+  - "attack.defense_evasion"
+  - "attack.t1562.008"

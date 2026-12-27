@@ -1,0 +1,19 @@
+title: "Certutil decode operation"
+id: "793c7866-ac98-520e-9b90-59d38c2e40ef"
+status: "experimental"
+description: "Detects certutil decode usage, which may support legitimate certificate workflows or payload transformation."
+author: "Hareesh Haridas — SigmaForge portfolio"
+logsource:
+  product: "windows"
+  category: "process_creation"
+detection:
+  selection:
+    Image|endswith: "\\certutil.exe"
+    CommandLine|contains: " -decode "
+  condition: "selection"
+falsepositives:
+  - "Certificate management and legitimate file conversions"
+level: "medium"
+tags:
+  - "attack.defense_evasion"
+  - "attack.t1140"

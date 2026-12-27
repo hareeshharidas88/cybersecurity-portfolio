@@ -1,0 +1,18 @@
+title: "Windows Security log cleared"
+id: "0e09ed1b-dcbf-554a-ad00-8337001720ad"
+status: "experimental"
+description: "Detects Security Event ID 1102 indicating the audit log was cleared."
+author: "Hareesh Haridas — SigmaForge portfolio"
+logsource:
+  product: "windows"
+  service: "security"
+detection:
+  selection:
+    EventID: 1102
+  condition: "selection"
+falsepositives:
+  - "Approved forensic or maintenance operations"
+level: "high"
+tags:
+  - "attack.defense_evasion"
+  - "attack.t1070.001"

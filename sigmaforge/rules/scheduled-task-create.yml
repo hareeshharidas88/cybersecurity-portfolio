@@ -1,0 +1,19 @@
+title: "Scheduled task creation utility"
+id: "a0f55747-784d-51ca-86db-fe30b2e251e7"
+status: "experimental"
+description: "Detects task registration through schtasks.exe."
+author: "Hareesh Haridas — SigmaForge portfolio"
+logsource:
+  product: "windows"
+  category: "process_creation"
+detection:
+  selection:
+    Image|endswith: "\\schtasks.exe"
+    CommandLine|contains: " /create "
+  condition: "selection"
+falsepositives:
+  - "Software deployment and administrative scheduling"
+level: "medium"
+tags:
+  - "attack.persistence"
+  - "attack.t1053.005"
