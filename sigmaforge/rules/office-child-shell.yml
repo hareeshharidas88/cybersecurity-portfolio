@@ -1,0 +1,25 @@
+title: "Office spawning command shell"
+id: "d34dc715-8846-5152-9c30-66dce5caca08"
+status: "experimental"
+description: "Detects a Microsoft Office application directly launching a command shell."
+author: "Hareesh Haridas — SigmaForge portfolio"
+logsource:
+  product: "windows"
+  category: "process_creation"
+detection:
+  selection:
+    ParentImage|endswith:
+      - "\\winword.exe"
+      - "\\excel.exe"
+      - "\\powerpnt.exe"
+    Image|endswith:
+      - "\\cmd.exe"
+      - "\\powershell.exe"
+      - "\\pwsh.exe"
+  condition: "selection"
+falsepositives:
+  - "Document automation, approved Office add-ins"
+level: "high"
+tags:
+  - "attack.execution"
+  - "attack.t1059"

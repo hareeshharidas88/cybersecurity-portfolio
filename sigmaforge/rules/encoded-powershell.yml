@@ -1,0 +1,23 @@
+title: "Encoded PowerShell execution"
+id: "b3ffb534-2223-5e87-9609-6adec9696552"
+status: "experimental"
+description: "Detects PowerShell with an encoded-command switch; encoding is not inherently malicious."
+author: "Hareesh Haridas — SigmaForge portfolio"
+logsource:
+  product: "windows"
+  category: "process_creation"
+detection:
+  selection:
+    Image|endswith:
+      - "\\powershell.exe"
+      - "\\pwsh.exe"
+    CommandLine|contains:
+      - " -EncodedCommand "
+      - " -enc "
+  condition: "selection"
+falsepositives:
+  - "Administrative automation and management scripts"
+level: "medium"
+tags:
+  - "attack.execution"
+  - "attack.t1059.001"
