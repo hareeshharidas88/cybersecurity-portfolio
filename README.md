@@ -86,3 +86,7 @@ Alternatively upload the four files inside `dist/` to any static web server, kee
 ## Version
 
 v1.0.0 — Current portfolio snapshot, including LinkedIn, email and downloadable CV.
+
+## Investigation archive
+
+Six sanitized case-study articles are published under `dist/investigations/`. The MacSync article includes nine adapted Deep Visibility hunting queries and six candidate detection filters, with copy controls. They are public demonstration drafts, not production STAR rules or a live SIEM integration. Edit the individual HTML articles and the research metadata in dist/app.js for future updates. Run npm run check before pushing.
